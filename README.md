@@ -59,9 +59,9 @@ Video/        Tuna-Kemertas-Gameplay.mp4
 ## 7. Screen List
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
-| 1 | Splash | Logo, title, loading bar, loading % | Main Menu (auto) | Wireframed |
+| 1 | Splash | Logo, title, loading bar, loading % | Main Menu (auto) | Done |
 | 2 | Main Menu | Logo, title, Play, Settings, Quit | Game Play, Settings | Done |
-| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Wireframed |
+| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 4 | Game Play | Score, goal, time, lives, Pause button, combo text | Pause, Game Over / Win | Wireframed |
 | 5 | Pause | Resume, Settings, Main Menu | Game Play, Settings, Main Menu | Wireframed |
 | 6 | Game Over / Win | Result, icon, score, best score, Restart, Menu | Game Play, Main Menu | Wireframed |
@@ -75,10 +75,10 @@ At least 5 different effects across the project.
 |---|---|---|---|---|---|
 | 1 | All buttons | Punch scale + click sound | Click | DOPunchScale | Done |
 | 2 | Main Menu title | Breathing | Always (loop) | DOScale + Yoyo | Done |
-| 3 | Splash logo | Spin, pop and fade in | Scene start | DOScale, DOFade, DORotate | Planned |
-| 4 | Splash bar | Fill, then punch with the logo | Scene start | DOFillAmount, DOPunchScale | Planned |
-| 5 | Splash | Fade to black, then Main Menu | Bar full | DOFade | Planned |
-| 6 | Settings panel | Pop and fade in, faster on close | Open / Back | DOScale, DOFade | Planned |
+| 3 | Splash logo | Spin, pop and fade in | Scene start | DOScale, DOFade, DORotate | Done |
+| 4 | Splash bar | Fill, then punch with the logo | Scene start | DOFillAmount, DOPunchScale | Done |
+| 5 | Splash | Fade to black, then Main Menu | Bar full | DOFade | Done |
+| 6 | Settings panel | Pop and fade in, faster on close | Open / Back | DOScale, DOFade | Done |
 | 7 | Score text | Pop | Score changes | DOPunchScale | Planned |
 | 8 | Time text | Turns red and pulses | Last 10 seconds | DOPunchScale | Planned |
 | 9 | Heart icon | Shake and punch | Life lost | DOShakeAnchorPos, DOPunchScale | Planned |
