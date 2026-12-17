@@ -404,7 +404,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!1 &780576208478489269
+--- !u!1 &745965379145075175
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -412,9 +412,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4198285615207366800}
-  - component: {fileID: 3145933935013679900}
-  - component: {fileID: 6575543039888378806}
+  - component: {fileID: 8885456474582235714}
+  - component: {fileID: 8770395046718340275}
+  - component: {fileID: 6011952014524475268}
   m_Layer: 5
   m_Name: Handle
   m_TagString: Untagged
@@ -422,13 +422,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &4198285615207366800
+--- !u!224 &8885456474582235714
 RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 780576208478489269}
+  m_GameObject: {fileID: 745965379145075175}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -441,21 +441,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &3145933935013679900
+--- !u!222 &8770395046718340275
 CanvasRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 780576208478489269}
+  m_GameObject: {fileID: 745965379145075175}
   m_CullTransparentMesh: 1
---- !u!114 &6575543039888378806
+--- !u!114 &6011952014524475268
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 780576208478489269}
+  m_GameObject: {fileID: 745965379145075175}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
@@ -596,8 +596,8 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 6575543039888378806}
-  m_HandleRect: {fileID: 4198285615207366800}
+  m_TargetGraphic: {fileID: 6011952014524475268}
+  m_HandleRect: {fileID: 8885456474582235714}
   m_Direction: 2
   m_Value: 0
   m_Size: 0.2
@@ -2660,7 +2660,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4198285615207366800}
+  - {fileID: 8885456474582235714}
   m_Father: {fileID: 3654975166738716329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

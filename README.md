@@ -13,6 +13,7 @@ Veggie Slice is a fast mobile arcade game in landscape mode. Tomatoes, eggplants
 ## 2. Core Mechanic
 - **The player:** swipes (finger or mouse) across the screen; a fast swipe slices every veggie it passes through.
 - **Win when:** the score reaches the goal (40 points) before the 60 second timer ends.
+- **Difficulty:** the first 10 seconds throw one veggie at a time; waves get bigger and faster over time, bombs appear after 8 seconds.
 - **Lose when:** a bomb is sliced, 3 veggies fall down without being sliced (3 lives), or the time runs out before the goal.
 
 ## 3. Controls
@@ -62,9 +63,9 @@ Video/        Tuna-Kemertas-Gameplay.mp4
 | 1 | Splash | Logo, title, loading bar, loading % | Main Menu (auto) | Done |
 | 2 | Main Menu | Logo, title, Play, Settings, Quit | Game Play, Settings | Done |
 | 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
-| 4 | Game Play | Score, goal, time, lives, Pause button, combo text | Pause, Game Over / Win | Wireframed |
-| 5 | Pause | Resume, Settings, Main Menu | Game Play, Settings, Main Menu | Wireframed |
-| 6 | Game Over / Win | Result, icon, score, best score, Restart, Menu | Game Play, Main Menu | Wireframed |
+| 4 | Game Play | Score, goal, time, lives, Pause button, combo text | Pause, Game Over / Win | Done |
+| 5 | Pause | Resume, Settings, Main Menu | Game Play, Settings, Main Menu | Done |
+| 6 | Game Over / Win | Result, icon, score, best score, Restart, Menu | Game Play, Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -79,14 +80,14 @@ At least 5 different effects across the project.
 | 4 | Splash bar | Fill, then punch with the logo | Scene start | DOFillAmount, DOPunchScale | Done |
 | 5 | Splash | Fade to black, then Main Menu | Bar full | DOFade | Done |
 | 6 | Settings panel | Pop and fade in, faster on close | Open / Back | DOScale, DOFade | Done |
-| 7 | Score text | Pop | Score changes | DOPunchScale | Planned |
-| 8 | Time text | Turns red and pulses | Last 10 seconds | DOPunchScale | Planned |
-| 9 | Heart icon | Shake and punch | Life lost | DOShakeAnchorPos, DOPunchScale | Planned |
-| 10 | Combo text | Pop in, fade out | 3+ veggies in one swipe | DOScale, DOFade | Planned |
-| 11 | Camera | Shake | Bomb / life lost | DOShakePosition | Planned |
-| 12 | Juice splat | Splash in, fade out | Veggie sliced | DOScale, DOFade | Planned |
-| 13 | Pause panel | Drop in from above | Pause | DOAnchorPos, DOFade | Planned |
-| 14 | Game Over panel | Scale in + fade, icon spin, score counts up | Game ends | DOScale, DOFade, DORotate, DOVirtual.Int | Planned |
+| 7 | Score text | Pop | Score changes | DOPunchScale | Done |
+| 8 | Time text | Turns red and pulses | Last 10 seconds | DOPunchScale | Done |
+| 9 | Heart icon | Shake and punch | Life lost | DOShakeAnchorPos, DOPunchScale | Done |
+| 10 | Combo text | Pop in, fade out | 3+ veggies in one swipe | DOScale, DOFade | Done |
+| 11 | Camera | Shake | Bomb / life lost | DOShakePosition | Done |
+| 12 | Juice splat | Splash in, fade out | Veggie sliced | DOScale, DOFade | Done |
+| 13 | Pause panel | Drop in from above | Pause | DOAnchorPos, DOFade | Done |
+| 14 | Game Over panel | Scale in + fade, icon spin, score counts up | Game ends | DOScale, DOFade, DORotate, DOVirtual.Int | Done |
 
 ## 9. Playtest
 (Filled in class on 17 December.)

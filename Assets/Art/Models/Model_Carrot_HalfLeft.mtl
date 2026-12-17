@@ -1,0 +1,15 @@
+newmtl Skin
+Kd 0.949 0.541 0.118
+Ks 0.2 0.2 0.2
+Ns 30
+
+newmtl Leaf
+Kd 0.298 0.690 0.314
+Ks 0.2 0.2 0.2
+Ns 30
+
+newmtl Flesh
+Kd 1.000 0.722 0.376
+Ks 0.2 0.2 0.2
+Ns 30
+
