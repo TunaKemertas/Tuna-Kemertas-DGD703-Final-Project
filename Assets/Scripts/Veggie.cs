@@ -38,6 +38,7 @@ public class Veggie : MonoBehaviour
 
     public void Launch(Vector3 velocity, Vector3 spin, float bottomY)
     {
+        IsSliced = false;
         killY = bottomY;
         body.linearVelocity = velocity;
         body.angularVelocity = spin;
@@ -51,8 +52,19 @@ public class Veggie : MonoBehaviour
             {
                 GameManager.Instance.OnVeggieMissed();
             }
-            Destroy(gameObject);
+            EffectPool.Instance.Release(gameObject);
         }
+    }
+
+    // Prepares the effects of this veggie before the game starts
+    public void PrewarmEffects(int count)
+    {
+        EffectPool pool = EffectPool.Instance;
+        pool.Prewarm(gameObject, count);
+        if (halfLeftPrefab != null) pool.Prewarm(halfLeftPrefab, count);
+        if (halfRightPrefab != null) pool.Prewarm(halfRightPrefab, count);
+        pool.Prewarm(juicePrefab.gameObject, count);
+        pool.Prewarm(splatPrefab.gameObject, count);
     }
 
     public void Slice(Vector3 bladeDirection)
@@ -66,7 +78,7 @@ public class Veggie : MonoBehaviour
         if (isBomb)
         {
             GameManager.Instance.OnBombSliced();
-            Destroy(gameObject);
+            EffectPool.Instance.Release(gameObject);
             return;
         }
 
@@ -82,12 +94,12 @@ public class Veggie : MonoBehaviour
             SoundManager.Instance.PlaySplat();
         }
         GameManager.Instance.OnVeggieSliced();
-        Destroy(gameObject);
+        EffectPool.Instance.Release(gameObject);
     }
 
     private void SpawnHalf(GameObject prefab, Vector3 position, Quaternion rotation)
     {
-        GameObject half = Instantiate(prefab, position, rotation);
+        GameObject half = EffectPool.Instance.Get(prefab, position, rotation);
         half.transform.localScale = transform.lossyScale;
 
         // Push the half away from the cut
@@ -100,28 +112,35 @@ public class Veggie : MonoBehaviour
         Rigidbody halfBody = half.GetComponent<Rigidbody>();
         halfBody.linearVelocity = body.linearVelocity * 0.6f + away * 3f + Vector3.up * 1.5f;
         halfBody.angularVelocity = new Vector3(Random.Range(-6f, 6f), Random.Range(-6f, 6f), away.x * -8f);
-        Destroy(half, 4f);
+        EffectPool.Instance.Release(half, 3f);
     }
 
     private void SpawnJuice(Vector3 position)
     {
-        ParticleSystem juice = Instantiate(juicePrefab, position, Quaternion.identity);
+        GameObject juiceObject = EffectPool.Instance.Get(juicePrefab.gameObject, position, Quaternion.identity);
+        ParticleSystem juice = juiceObject.GetComponent<ParticleSystem>();
         ParticleSystem.MainModule main = juice.main;
+        main.stopAction = ParticleSystemStopAction.None;
         main.startColor = juiceColor;
+        juice.Clear();
         juice.Play();
+        EffectPool.Instance.Release(juiceObject, 1.2f);
     }
 
     private void SpawnSplat(Vector3 position)
     {
-        SpriteRenderer splat = Instantiate(splatPrefab, new Vector3(position.x, position.y, splatDepth),
-            Quaternion.Euler(0f, 0f, Random.Range(0f, 360f)));
+        GameObject splatObject = EffectPool.Instance.Get(splatPrefab.gameObject,
+            new Vector3(position.x, position.y, splatDepth), Quaternion.Euler(0f, 0f, Random.Range(0f, 360f)));
+        SpriteRenderer splat = splatObject.GetComponent<SpriteRenderer>();
+        splat.DOKill();
+        splat.transform.DOKill();
         Color color = juiceColor;
         color.a = 0.75f;
         splat.color = color;
-        Vector3 targetScale = splat.transform.localScale * Random.Range(0.8f, 1.3f);
+        Vector3 targetScale = splatPrefab.transform.localScale * Random.Range(0.8f, 1.3f);
         splat.transform.localScale = targetScale * 0.3f;
         splat.transform.DOScale(targetScale, 0.15f).SetEase(Ease.OutBack).SetLink(splat.gameObject);
         splat.DOFade(0f, 1.2f).SetDelay(1.2f).SetLink(splat.gameObject)
-            .OnComplete(() => Destroy(splat.gameObject));
+            .OnComplete(() => EffectPool.Instance.Release(splatObject));
     }
 }

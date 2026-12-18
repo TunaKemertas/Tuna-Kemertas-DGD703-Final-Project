@@ -1,13 +1,15 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 // Shows score, time and lives during the game, with a small juice effect when a value changes.
 public class HUDController : MonoBehaviour
 {
     [SerializeField] private TMP_Text scoreText;
-    [SerializeField] private TMP_Text targetText;
+    [FormerlySerializedAs("targetText")]
+    [SerializeField] private TMP_Text bestText;
     [SerializeField] private TMP_Text timeText;
     [SerializeField] private Image[] hearts;
     [SerializeField] private Sprite heartFull;
@@ -19,10 +21,14 @@ public class HUDController : MonoBehaviour
 
     private int lastShownSecond = -1;
 
-    public void Init(int score, int target, int lives, float time)
+    public void Init(int score, int best, int lives, float time)
     {
+        // Make sure every character we show is already in the font atlas (no hitch on the first score)
+        PrepareFont(scoreText, "0123456789");
+        PrepareFont(comboText, "0123456789xCOMBO!+ ");
+
         scoreText.text = score.ToString();
-        targetText.text = "Goal: " + target;
+        bestText.text = "Best: " + best;
         for (int i = 0; i < hearts.Length; i++)
         {
             hearts[i].sprite = i < lives ? heartFull : heartEmpty;
@@ -35,6 +41,14 @@ public class HUDController : MonoBehaviour
         hintText.DOFade(0f, 0.6f).SetDelay(2.2f).SetLink(hintText.gameObject);
         hintText.transform.DOScale(1.1f, 0.6f).SetLoops(4, LoopType.Yoyo).SetEase(Ease.InOutSine)
             .SetLink(hintText.gameObject);
+    }
+
+    private static void PrepareFont(TMP_Text text, string characters)
+    {
+        if (text.font != null)
+        {
+            text.font.TryAddCharacters(characters);
+        }
     }
 
     public void SetScore(int score)

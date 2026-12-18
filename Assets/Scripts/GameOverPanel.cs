@@ -17,12 +17,13 @@ public class GameOverPanel : MonoBehaviour
     [SerializeField] private Color winColor = new Color(0.36f, 0.77f, 0.35f);
     [SerializeField] private Color loseColor = new Color(0.91f, 0.28f, 0.24f);
 
-    public void Show(bool win, int score, int best)
+    public void Show(bool timeUp, bool newBest, int score, int best)
     {
+        bool win = timeUp || newBest;
         gameObject.SetActive(true);
         transform.SetAsLastSibling();
 
-        titleText.text = win ? "You Win!" : "Game Over";
+        titleText.text = newBest ? "New Best!" : (timeUp ? "Time's Up!" : "Game Over");
         titleText.color = win ? winColor : loseColor;
         resultIcon.sprite = win ? winIcon : loseIcon;
         bestText.text = "Best: " + best;

@@ -17,7 +17,6 @@ public class GameManager : MonoBehaviour
 
     [Header("Rules")]
     [SerializeField] private float timeLimit = 60f;
-    [SerializeField] private int targetScore = 40;
     [SerializeField] private int startLives = 3;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
 
@@ -35,6 +34,9 @@ public class GameManager : MonoBehaviour
     {
         Instance = this;
         Time.timeScale = 1f;
+        Application.targetFrameRate = 60;
+        // Room for many tweens at once (splats, punches) so DOTween never has to grow during play
+        DOTween.SetTweensCapacity(500, 100);
     }
 
     private void Start()
@@ -42,7 +44,7 @@ public class GameManager : MonoBehaviour
         score = 0;
         lives = startLives;
         timeLeft = timeLimit;
-        hud.Init(score, targetScore, lives, timeLeft);
+        hud.Init(score, PlayerPrefs.GetInt(BestScoreKey, 0), lives, timeLeft);
         IsPlaying = true;
         spawner.StartSpawning();
     }
@@ -55,7 +57,8 @@ public class GameManager : MonoBehaviour
         hud.SetTime(Mathf.Max(timeLeft, 0f));
         if (timeLeft <= 0f)
         {
-            EndGame(score >= targetScore);
+            // Time is up: the round is over, the score is the result
+            EndGame(true);
         }
     }
 
@@ -99,13 +102,10 @@ public class GameManager : MonoBehaviour
     {
         score += amount;
         hud.SetScore(score);
-        if (score >= targetScore)
-        {
-            EndGame(true);
-        }
     }
 
-    private void EndGame(bool win)
+    // timeUp = the player survived until the end, false = bomb or no lives left
+    private void EndGame(bool timeUp)
     {
         if (!IsPlaying) return;
         IsPlaying = false;
@@ -113,7 +113,8 @@ public class GameManager : MonoBehaviour
         blade.enabled = false;
 
         int best = PlayerPrefs.GetInt(BestScoreKey, 0);
-        if (score > best)
+        bool newBest = score > best;
+        if (newBest)
         {
             best = score;
             PlayerPrefs.SetInt(BestScoreKey, best);
@@ -123,10 +124,10 @@ public class GameManager : MonoBehaviour
         int finalBest = best;
         DOVirtual.DelayedCall(0.8f, () =>
         {
-            gameOverPanel.Show(win, finalScore, finalBest);
+            gameOverPanel.Show(timeUp, newBest, finalScore, finalBest);
             if (SoundManager.Instance != null)
             {
-                if (win) SoundManager.Instance.PlayWin();
+                if (timeUp || newBest) SoundManager.Instance.PlayWin();
                 else SoundManager.Instance.PlayLose();
             }
         }).SetLink(gameObject);

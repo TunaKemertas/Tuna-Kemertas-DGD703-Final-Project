@@ -21,6 +21,16 @@ public class VeggieSpawner : MonoBehaviour
         Physics.gravity = new Vector3(0f, -gravity, 0f);
     }
 
+    private void Start()
+    {
+        // Get meshes, shaders and effects ready before the first slice
+        foreach (Veggie prefab in veggiePrefabs)
+        {
+            prefab.PrewarmEffects(3);
+        }
+        bombPrefab.PrewarmEffects(1);
+    }
+
     public void StartSpawning()
     {
         spawning = true;
@@ -72,7 +82,7 @@ public class VeggieSpawner : MonoBehaviour
         float upSpeed = Mathf.Sqrt(2f * gravity * peakHeight);
         float sideSpeed = -x * Random.Range(0.15f, 0.35f);
 
-        Veggie veggie = Instantiate(prefab, position, Random.rotation);
+        Veggie veggie = EffectPool.Instance.Get(prefab.gameObject, position, Random.rotation).GetComponent<Veggie>();
         Vector3 spin = Random.insideUnitSphere * 4f;
         veggie.Launch(new Vector3(sideSpeed, upSpeed, 0f), spin, -halfHeight - 1.5f);
     }
