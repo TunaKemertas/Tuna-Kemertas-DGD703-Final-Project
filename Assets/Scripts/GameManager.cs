@@ -90,12 +90,18 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // Playtest fix: a bomb used to end the game at once, now it costs one life
     public void OnBombSliced()
     {
         if (!IsPlaying) return;
         ShakeCamera(0.8f);
         if (SoundManager.Instance != null) SoundManager.Instance.PlayBomb();
-        EndGame(false);
+        lives--;
+        hud.LoseLife(lives);
+        if (lives <= 0)
+        {
+            EndGame(false);
+        }
     }
 
     private void AddScore(int amount)

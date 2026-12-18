@@ -25,7 +25,7 @@ public class HUDController : MonoBehaviour
     {
         // Make sure every character we show is already in the font atlas (no hitch on the first score)
         PrepareFont(scoreText, "0123456789");
-        PrepareFont(comboText, "0123456789xCOMBO!+ ");
+        PrepareFont(comboText, "0123456789 INONESWIPE!+BU");
 
         scoreText.text = score.ToString();
         bestText.text = "Best: " + best;
@@ -36,9 +36,10 @@ public class HUDController : MonoBehaviour
         SetTime(time);
         comboText.gameObject.SetActive(false);
 
-        // Hint fades out after a moment
+        // Hint fades out after a moment (playtest fix: explains combos and bombs)
+        hintText.text = "Swipe to slice! 3+ veggies in one swipe = COMBO\nBombs cost a life";
         hintText.alpha = 1f;
-        hintText.DOFade(0f, 0.6f).SetDelay(2.2f).SetLink(hintText.gameObject);
+        hintText.DOFade(0f, 0.6f).SetDelay(3.5f).SetLink(hintText.gameObject);
         hintText.transform.DOScale(1.1f, 0.6f).SetLoops(4, LoopType.Yoyo).SetEase(Ease.InOutSine)
             .SetLink(hintText.gameObject);
     }
@@ -91,7 +92,10 @@ public class HUDController : MonoBehaviour
     public void ShowCombo(int count)
     {
         comboText.gameObject.SetActive(true);
-        comboText.text = count + "x COMBO! +" + count;
+        comboText.enableAutoSizing = true;
+        comboText.fontSizeMin = 50f;
+        comboText.fontSizeMax = 100f;
+        comboText.text = count + " IN ONE SWIPE! +" + count + " BONUS";
         comboText.DOKill();
         comboText.transform.DOKill();
         comboText.alpha = 1f;

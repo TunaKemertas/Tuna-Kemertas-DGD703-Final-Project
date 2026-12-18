@@ -32,6 +32,9 @@ public class SoundManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
+        // Playtest fix: quieter mix (testers found the sounds too loud)
+        musicSource.volume = 0.3f;
+        sfxSource.volume = 0.7f;
         musicSource.clip = music;
         musicSource.loop = true;
         musicSource.mute = PlayerPrefs.GetInt(MusicKey, 1) == 0;

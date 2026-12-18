@@ -8,13 +8,13 @@
 **Gameplay video:** `Video/Tuna-Kemertas-Gameplay.mp4`
 
 ## 1. Concept
-Veggie Slice is a fast mobile arcade game in landscape mode. Tomatoes, eggplants, carrots, peppers and onions are thrown up from the bottom of the screen and the player slices them in half by swiping. Every sliced veggie gives a point, slicing 3 or more in one swipe gives a combo bonus. The goal is to reach the target score before the time runs out without losing all lives or hitting a bomb.
+Veggie Slice is a fast mobile arcade game in landscape mode. Tomatoes, eggplants, carrots, peppers and onions are thrown up from the bottom of the screen and the player slices them in half by swiping. Every sliced veggie gives a point, slicing 3 or more in one swipe gives a combo bonus. The goal is to get the highest score in 60 seconds without losing all 3 lives.
 
 ## 2. Core Mechanic
 - **The player:** swipes (finger or mouse) across the screen; a fast swipe slices every veggie it passes through.
-- **Win when:** the score reaches the goal (40 points) before the 60 second timer ends.
+- **Goal:** get the highest score you can in 60 seconds. The best score is saved and shown on the HUD; beating it shows "New Best!".
 - **Difficulty:** the first 10 seconds throw one veggie at a time; waves get bigger and faster over time, bombs appear after 8 seconds.
-- **Lose when:** a bomb is sliced, 3 veggies fall down without being sliced (3 lives), or the time runs out before the goal.
+- **Lose when:** all 3 lives are gone. A life is lost when a veggie falls down without being sliced or when a bomb is sliced.
 
 ## 3. Controls
 | Key / Input | Action |
@@ -63,9 +63,9 @@ Video/        Tuna-Kemertas-Gameplay.mp4
 | 1 | Splash | Logo, title, loading bar, loading % | Main Menu (auto) | Done |
 | 2 | Main Menu | Logo, title, Play, Settings, Quit | Game Play, Settings | Done |
 | 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
-| 4 | Game Play | Score, goal, time, lives, Pause button, combo text | Pause, Game Over / Win | Done |
+| 4 | Game Play | Score, best score, time, lives, Pause button, combo text | Pause, Game Over / Win | Done |
 | 5 | Pause | Resume, Settings, Main Menu | Game Play, Settings, Main Menu | Done |
-| 6 | Game Over / Win | Result, icon, score, best score, Restart, Menu | Game Play, Main Menu | Done |
+| 6 | Game Over / Win | Result (Time's Up / New Best / Game Over), icon, score, best score, Restart, Menu | Game Play, Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -90,11 +90,23 @@ At least 5 different effects across the project.
 | 14 | Game Over panel | Scale in + fade, icon spin, score counts up | Game ends | DOScale, DOFade, DORotate, DOVirtual.Int | Done |
 
 ## 9. Playtest
-(Filled in class on 17 December.)
-- Tester: 
-- What confused them: 
-- What they liked: 
-- What I changed after the test: 
+Playtested outside class (I was ill on 17 December, the teacher was informed). Testers played the game and filled in a feedback form (Google Forms). Results so far: **4 testers**, more will be added.
+
+- **Testers:** Arda Özata, Mehmet Ali Kaleci, Ada Gundog, Halit Adnan Kaleci
+- **Before the form (first testers):** the 40-point goal together with the 60-second timer did not feel good.
+- **What confused them:**
+  - The combo rule was not clear ("combo logic was a bit strange", "maybe add a slice multiplier").
+  - Bombs were too strong (slicing one ended the game at once).
+  - Sounds: all 4 rated them "OK", one tester found them annoying and played muted.
+  - 1 of 4 needed a moment to understand the Main Menu.
+- **What they liked:** the slicing feel, the combos, smooth play (no frame drops reported), the difficulty balance (3 of 4 rated it 3/5).
+- **What they asked for:** endless mode (2), power-ups (2), more game modes (1), more veggie types (1), more effects (1).
+- **What I changed after the test:**
+  1. Removed the 40-point goal: a round is now 60 seconds for the highest score, with a saved best score and a "New Best!" result.
+  2. A bomb now costs one life instead of ending the game.
+  3. Combos are explained: the start hint says "3+ veggies in one swipe = COMBO" and the pop-up says "3 IN ONE SWIPE! +3 BONUS".
+  4. Softer and quieter sound effects and music.
+- **Planned next:** endless mode (most requested).
 
 ## 10. AI Use
 - **Claude (Anthropic):** helped plan the screens, wrote the first versions of the C# scripts, generated the scene skeletons (Canvas, panels, buttons, anchors) with a one-time editor setup tool, drew the 2D UI art and 3D veggie models, and made the music and sound effects. Layout, anchors and the final look were checked and adjusted by hand in the Unity editor.
