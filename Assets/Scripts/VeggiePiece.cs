@@ -1,7 +1,8 @@
 using DG.Tweening;
 using UnityEngine;
 
-// One part of a sliced veggie. It flies away, shrinks and disappears, and can be sliced again while it is in the air.
+// One part of a sliced veggie. It flies away, shrinks and disappears.
+// In the Main Menu and in Endless mode it can be sliced again while it is in the air.
 [RequireComponent(typeof(Rigidbody), typeof(MeshFilter), typeof(MeshRenderer))]
 public class VeggiePiece : MonoBehaviour, ISliceable
 {
@@ -17,12 +18,16 @@ public class VeggiePiece : MonoBehaviour, ISliceable
     private int cutCount;
     private int capSubMesh;
     private Color juiceColor;
+    private AudioClip sliceSound;
     private float readyTime;
     private bool active;
 
-    public bool CanSlice => active && cutCount < maxCuts && Time.time >= readyTime;
+    public bool CanSlice => active && CanCutAgain && cutCount < maxCuts && Time.time >= readyTime;
     public bool CountsForCombo => false;
     public float Radius => mesh.bounds.extents.magnitude * transform.localScale.x * 0.55f;
+
+    // There is no GameManager in the Main Menu
+    private static bool CanCutAgain => GameManager.Instance == null || GameManager.Instance.PiecesCanBeSliced;
 
     private void Awake()
     {
@@ -56,7 +61,7 @@ public class VeggiePiece : MonoBehaviour, ISliceable
 
     // Cuts a mesh along the swipe and launches the two parts. Used by whole veggies and by pieces.
     public static void Split(VeggiePiece prefab, Transform source, Mesh sourceMesh, Material[] materials, int capSubMesh,
-        Vector3 swipeStart, Vector3 swipeEnd, Vector3 velocity, int cutCount, Color juiceColor)
+        Vector3 swipeStart, Vector3 swipeEnd, Vector3 velocity, int cutCount, Color juiceColor, AudioClip sliceSound)
     {
         // The cut plane contains the swipe line and looks away from the camera
         Vector3 direction = swipeEnd - swipeStart;
@@ -82,12 +87,12 @@ public class VeggiePiece : MonoBehaviour, ISliceable
             pool.Release(back.gameObject);
             return;
         }
-        front.Launch(source, frontOffset, normal, materials, capSubMesh, velocity, cutCount, juiceColor);
-        back.Launch(source, backOffset, -normal, materials, capSubMesh, velocity, cutCount, juiceColor);
+        front.Launch(source, frontOffset, normal, materials, capSubMesh, velocity, cutCount, juiceColor, sliceSound);
+        back.Launch(source, backOffset, -normal, materials, capSubMesh, velocity, cutCount, juiceColor, sliceSound);
     }
 
     private void Launch(Transform source, Vector3 offset, Vector3 away, Material[] materials, int cap,
-        Vector3 velocity, int cuts, Color color)
+        Vector3 velocity, int cuts, Color color, AudioClip sound)
     {
         transform.DOKill();
         transform.localScale = source.lossyScale;
@@ -99,6 +104,7 @@ public class VeggiePiece : MonoBehaviour, ISliceable
         cutCount = cuts;
         capSubMesh = cap;
         juiceColor = color;
+        sliceSound = sound;
         readyTime = Time.time + cutDelay;
         active = true;
 
@@ -116,9 +122,9 @@ public class VeggiePiece : MonoBehaviour, ISliceable
         active = false;
         transform.DOKill();
         Split(EffectPool.Instance.PrefabOf(gameObject).GetComponent<VeggiePiece>(), transform, mesh,
-            meshRenderer.sharedMaterials, capSubMesh, swipeStart, swipeEnd, body.linearVelocity, cutCount + 1, juiceColor);
+            meshRenderer.sharedMaterials, capSubMesh, swipeStart, swipeEnd, body.linearVelocity, cutCount + 1, juiceColor, sliceSound);
         Veggie.SpawnJuice(juicePrefab, transform.position, juiceColor, 12);
-        if (SoundManager.Instance != null) SoundManager.Instance.PlaySlice(0.6f);
+        if (SoundManager.Instance != null) SoundManager.Instance.PlaySlice(sliceSound, 0.6f);
         if (GameManager.Instance != null) GameManager.Instance.OnPieceSliced();
         EffectPool.Instance.Release(gameObject);
     }

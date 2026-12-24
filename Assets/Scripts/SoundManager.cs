@@ -12,8 +12,6 @@ public class SoundManager : MonoBehaviour
     [Header("Clips")]
     [SerializeField] private AudioClip music;
     [SerializeField] private AudioClip click;
-    [SerializeField] private AudioClip slice;
-    [SerializeField] private AudioClip splat;
     [SerializeField] private AudioClip combo;
     [SerializeField] private AudioClip bomb;
     [SerializeField] private AudioClip powerUp;
@@ -56,14 +54,14 @@ public class SoundManager : MonoBehaviour
         sliceSource.mute = !on;
     }
 
+    // Every veggie has its own sound: a carrot crunches, a tomato squishes.
     // The pitch changes a little every time, so many slices in a row do not sound like a machine
-    public void PlaySlice(float volume)
+    public void PlaySlice(AudioClip sound, float volume)
     {
-        sliceSource.pitch = Random.Range(0.9f, 1.12f);
-        sliceSource.PlayOneShot(slice, volume);
+        sliceSource.pitch = Random.Range(0.93f, 1.08f);
+        sliceSource.PlayOneShot(sound, volume);
     }
 
-    public void PlaySplat() { sfxSource.PlayOneShot(splat, 0.8f); }
     public void PlayClick() { sfxSource.PlayOneShot(click); }
     public void PlayCombo() { sfxSource.PlayOneShot(combo); }
     public void PlayBomb() { sfxSource.PlayOneShot(bomb); }

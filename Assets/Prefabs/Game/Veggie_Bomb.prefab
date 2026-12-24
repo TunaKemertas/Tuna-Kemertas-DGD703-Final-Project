@@ -5023,6 +5023,7 @@ MonoBehaviour:
   halfLength: 0
   juiceColor: {r: 1, g: 0.5411765, b: 0.17254902, a: 1}
   fleshMaterial: {fileID: 0}
+  sliceSound: {fileID: 0}
   model: {fileID: 1526034965362566117}
   piecePrefab: {fileID: 0}
   juicePrefab: {fileID: 1445226273773778242, guid: 88c534bca38ad7645bb72b1c88cd6786, type: 3}

@@ -11,6 +11,7 @@ public class Veggie : MonoBehaviour, ISliceable
     [SerializeField] private float halfLength;
     [SerializeField] private Color juiceColor = Color.red;
     [SerializeField] private Material fleshMaterial;
+    [SerializeField] private AudioClip sliceSound;
     [SerializeField] private MeshFilter model;
     [SerializeField] private VeggiePiece piecePrefab;
     [SerializeField] private ParticleSystem juicePrefab;
@@ -93,13 +94,9 @@ public class Veggie : MonoBehaviour, ISliceable
         if (kind == ItemKind.Veggie)
         {
             VeggiePiece.Split(piecePrefab, model.transform, model.sharedMesh, pieceMaterials, pieceMaterials.Length - 1,
-                swipeStart, swipeEnd, body.linearVelocity, 0, juiceColor);
+                swipeStart, swipeEnd, body.linearVelocity, 0, juiceColor, sliceSound);
             SpawnSplat(position);
-            if (SoundManager.Instance != null)
-            {
-                SoundManager.Instance.PlaySlice(1f);
-                SoundManager.Instance.PlaySplat();
-            }
+            if (SoundManager.Instance != null) SoundManager.Instance.PlaySlice(sliceSound, 1f);
         }
         SpawnSlash(position, swipeEnd - swipeStart);
         SpawnJuice(juicePrefab, position, juiceColor, 30);

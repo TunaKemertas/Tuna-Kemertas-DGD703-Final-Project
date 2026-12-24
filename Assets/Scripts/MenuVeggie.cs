@@ -11,6 +11,7 @@ public class MenuVeggie : MonoBehaviour, ISliceable
     [SerializeField] private float spinSpeed = 45f;
     [SerializeField] private MeshFilter model;
     [SerializeField] private Material fleshMaterial;
+    [SerializeField] private AudioClip sliceSound;
     [SerializeField] private Color juiceColor = Color.white;
     [SerializeField] private VeggiePiece piecePrefab;
     [SerializeField] private ParticleSystem juicePrefab;
@@ -87,13 +88,9 @@ public class MenuVeggie : MonoBehaviour, ISliceable
         materials[whole.Length] = fleshMaterial;
 
         VeggiePiece.Split(piecePrefab, model.transform, model.sharedMesh, materials, whole.Length,
-            swipeStart, swipeEnd, Vector3.up * 3f, 0, juiceColor);
+            swipeStart, swipeEnd, Vector3.up * 3f, 0, juiceColor, sliceSound);
         Veggie.SpawnJuice(juicePrefab, transform.position, juiceColor, 40);
-        if (SoundManager.Instance != null)
-        {
-            SoundManager.Instance.PlaySlice(1f);
-            SoundManager.Instance.PlaySplat();
-        }
+        if (SoundManager.Instance != null) SoundManager.Instance.PlaySlice(sliceSound, 1f);
         model.gameObject.SetActive(false);
         onSliced.Invoke();
         DOVirtual.DelayedCall(1.5f, Appear).SetLink(gameObject);

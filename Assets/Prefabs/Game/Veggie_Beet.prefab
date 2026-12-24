@@ -79,6 +79,7 @@ MonoBehaviour:
   halfLength: 0.1
   juiceColor: {r: 0.76862746, g: 0.16470589, b: 0.45490196, a: 1}
   fleshMaterial: {fileID: 2100000, guid: f8aa81b6b7868b848b8727fb1a1467e9, type: 2}
+  sliceSound: {fileID: 8300000, guid: a27e7d73df9c46d448f59e8f884f8b36, type: 3}
   model: {fileID: 1705203598017015051}
   piecePrefab: {fileID: 4576514261543917960, guid: d79334bdc0c34e54aabd4831fd78b3b8, type: 3}
   juicePrefab: {fileID: 1445226273773778242, guid: 88c534bca38ad7645bb72b1c88cd6786, type: 3}

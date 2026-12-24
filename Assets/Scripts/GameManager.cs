@@ -31,6 +31,9 @@ public class GameManager : MonoBehaviour
 
     public bool IsPlaying { get; private set; }
 
+    // Only in Endless mode the flying pieces can be sliced again
+    public bool PiecesCanBeSliced => mode == GameMode.Endless;
+
     // The pause menu goes back to this speed (the Ice power-up slows the game down)
     public float GameSpeed => powerUps.GameSpeed;
 
@@ -100,10 +103,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Slicing a flying piece again gives one extra point
+    // Slicing a flying piece again gives one extra point (Endless mode only)
     public void OnPieceSliced()
     {
-        if (IsPlaying && mode != GameMode.Recipe) AddScore(1);
+        if (IsPlaying) AddScore(1);
     }
 
     // 3 veggies = x2, 4 veggies = x3, 5 or more = x4. The veggies already gave 1 point each.
