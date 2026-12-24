@@ -4,7 +4,7 @@
 
 **Name:** Tuna Kemertas · **Student No:** 230404024 · **GitHub:** TunaKemertas  
 **Unity version:** 6000.3.10f1  
-**Figma board:** (link will be added here)  
+**Figma board:** https://www.figma.com/design/2ck69OwXzsqrpvTCZxbVbn/Veggie-Slice---UI-Board (moodboard, style guide, wireframes, screen flow)  
 **Gameplay video:** [`Video/Tuna-Kemertas-Gameplay.mp4`](Video/Tuna-Kemertas-Gameplay.mp4)
 
 ## 1. Concept
@@ -131,7 +131,7 @@ Playtested outside class (I was ill on 17 December, the teacher was informed). *
 | The 40 point goal with a timer did not feel good (first testers) | No goal any more: play for the best score |
 
 ## 10. AI Use
-- **Claude (Anthropic)** was used for most of the production work: planning the screens, writing the C# scripts, building the scenes and prefabs with a one-time editor setup tool (everything is saved in the scenes, nothing is created on Play), drawing the 2D UI art, making the 3D models, and making the music and sound effects. It also helped to write this README and to turn the playtest answers into changes.
+- **Claude (Anthropic)** was used for most of the production work: planning the screens, writing the C# scripts, building the scenes and prefabs with a one-time editor setup tool (everything is saved in the scenes, nothing is created on Play), drawing the 2D UI art, making the 3D models, making the music and sound effects, and building the Figma board. It also helped to write this README and to turn the playtest answers into changes.
 - **Gameplay video:** recorded in the Unity editor. The swipes and clicks in the video are done by a small recording script (white dot = finger), which is not part of the project.
 - **Me:** game idea and direction, choosing what to keep or change, collecting the playtests, testing and feedback on every version.
 
@@ -141,4 +141,5 @@ Playtested outside class (I was ill on 17 December, the teacher was informed). *
 | Fredoka font | https://fonts.google.com/specimen/Fredoka | SIL Open Font License 1.1 (`Assets/Fonts/FredokaOFL.txt`) |
 | Nunito font | https://fonts.google.com/specimen/Nunito | SIL Open Font License 1.1 (`Assets/Fonts/NunitoOFL.txt`) |
 | DOTween (free) | http://dotween.demigiant.com | DOTween licence (free for commercial and non-commercial use) |
+| Moodboard references (only on the Figma board, not in the game) | UI Pack and Medals by Kenney (https://kenney.nl) · Fluent Emoji by Microsoft (https://github.com/microsoft/fluentui-emoji) | CC0 1.0 · MIT |
 | UI art, 3D models, music and sound effects | Made for this project with Claude (see AI Use) | Made for this project |
