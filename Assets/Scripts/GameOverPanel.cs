@@ -9,15 +9,17 @@ public class GameOverPanel : MonoBehaviour
 {
     [SerializeField] private RectTransform window;
     [SerializeField] private TMP_Text titleText;
+    [SerializeField] private TMP_Text modeText;
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text bestText;
     [SerializeField] private Image resultIcon;
     [SerializeField] private Sprite winIcon;
     [SerializeField] private Sprite loseIcon;
+    [SerializeField] private string[] modeNames;
     [SerializeField] private Color winColor = new Color(0.36f, 0.77f, 0.35f);
     [SerializeField] private Color loseColor = new Color(0.91f, 0.28f, 0.24f);
 
-    public void Show(bool timeUp, bool newBest, int score, int best)
+    public void Show(GameMode mode, bool timeUp, bool newBest, int score, int best)
     {
         bool win = timeUp || newBest;
         gameObject.SetActive(true);
@@ -26,6 +28,7 @@ public class GameOverPanel : MonoBehaviour
         titleText.text = newBest ? "New Best!" : (timeUp ? "Time's Up!" : "Game Over");
         titleText.color = win ? winColor : loseColor;
         resultIcon.sprite = win ? winIcon : loseIcon;
+        modeText.text = modeNames[(int)mode];
         bestText.text = "Best: " + best;
         scoreText.text = "Score: 0";
 

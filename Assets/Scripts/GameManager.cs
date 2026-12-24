@@ -1,9 +1,8 @@
-using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Runs one round: score, time, lives, win and lose.
+// Runs one round in the chosen mode: score, time, lives, combos and the end of the game.
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -12,152 +11,220 @@ public class GameManager : MonoBehaviour
     [SerializeField] private HUDController hud;
     [SerializeField] private VeggieSpawner spawner;
     [SerializeField] private Blade blade;
+    [SerializeField] private PowerUpController powerUps;
+    [SerializeField] private RecipeOrder recipeOrder;
     [SerializeField] private GameOverPanel gameOverPanel;
     [SerializeField] private Transform cameraTransform;
 
     [Header("Rules")]
     [SerializeField] private float timeLimit = 60f;
-    [SerializeField] private int startLives = 3;
+    [SerializeField] private int maxLives = 3;
+    [SerializeField] private float recipeBonusTime = 6f;
+    [SerializeField] private int recipeBonusPoints = 5;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
 
-    private const string BestScoreKey = "BestScore";
-
-    private readonly List<Veggie> activeVeggies = new List<Veggie>();
+    private GameMode mode;
     private int score;
     private int lives;
-    private float timeLeft;
+    private int dishesServed;
+    private float time;
 
     public bool IsPlaying { get; private set; }
-    public IReadOnlyList<Veggie> ActiveVeggies => activeVeggies;
+
+    // The pause menu goes back to this speed (the Ice power-up slows the game down)
+    public float GameSpeed => powerUps.GameSpeed;
 
     private void Awake()
     {
         Instance = this;
         Time.timeScale = 1f;
         Application.targetFrameRate = 60;
-        // Room for many tweens at once (splats, punches) so DOTween never has to grow during play
+        // Room for many tweens at once (splats, pieces, punches), so DOTween never has to grow during play
         DOTween.SetTweensCapacity(500, 100);
     }
 
     private void Start()
     {
-        score = 0;
-        lives = startLives;
-        timeLeft = timeLimit;
-        hud.Init(score, PlayerPrefs.GetInt(BestScoreKey, 0), lives, timeLeft);
+        mode = GameSession.Mode;
+        lives = maxLives;
+        time = mode == GameMode.Endless ? 0f : timeLimit;
+        hud.Init(mode, GameSession.GetBest(mode), lives, time);
+        spawner.StartSpawning(mode);
+        if (mode == GameMode.Recipe) NextOrder();
         IsPlaying = true;
-        spawner.StartSpawning();
     }
 
     private void Update()
     {
         if (!IsPlaying) return;
 
-        timeLeft -= Time.deltaTime;
-        hud.SetTime(Mathf.Max(timeLeft, 0f));
-        if (timeLeft <= 0f)
+        // Endless counts up, the other modes count down
+        if (mode == GameMode.Endless)
         {
-            // Time is up: the round is over, the score is the result
-            EndGame(true);
+            time += Time.deltaTime;
+            hud.SetTime(time, false);
+            return;
+        }
+        time -= Time.deltaTime;
+        hud.SetTime(Mathf.Max(time, 0f), true);
+        if (time <= 0f) EndGame(true);
+    }
+
+    public void OnItemSliced(Veggie item)
+    {
+        if (!IsPlaying) return;
+        switch (item.Kind)
+        {
+            case ItemKind.Bomb:
+                ShakeCamera(0.8f);
+                hud.Flash();
+                if (SoundManager.Instance != null) SoundManager.Instance.PlayBomb();
+                LoseLife();
+                break;
+            case ItemKind.SlowTime:
+                powerUps.StartSlow();
+                CollectPowerUp("SLOW TIME!");
+                break;
+            case ItemKind.DoublePoints:
+                powerUps.StartDouble();
+                CollectPowerUp("DOUBLE POINTS!");
+                break;
+            case ItemKind.ExtraLife:
+                if (lives < maxLives) hud.GainLife(lives++);
+                CollectPowerUp("EXTRA LIFE!");
+                break;
+            default:
+                if (mode == GameMode.Recipe) SliceForRecipe(item);
+                else AddScore(1);
+                break;
         }
     }
 
-    public void Register(Veggie veggie) { activeVeggies.Add(veggie); }
-    public void Unregister(Veggie veggie) { activeVeggies.Remove(veggie); }
-
-    public void OnVeggieSliced()
+    // Slicing a flying piece again gives one extra point
+    public void OnPieceSliced()
     {
-        if (!IsPlaying) return;
-        AddScore(1);
+        if (IsPlaying && mode != GameMode.Recipe) AddScore(1);
     }
 
+    // 3 veggies = x2, 4 veggies = x3, 5 or more = x4. The veggies already gave 1 point each.
     public void OnCombo(int count)
     {
-        if (!IsPlaying) return;
-        hud.ShowCombo(count);
-        AddScore(count);
+        if (!IsPlaying || mode == GameMode.Recipe) return;
+        int multiplier = Mathf.Min(count - 1, 4);
+        hud.ShowBanner(count + " VEGGIE COMBO  x" + multiplier);
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayCombo();
+        AddScore(count * (multiplier - 1));
     }
 
-    public void OnVeggieMissed()
+    public void OnVeggieMissed(Veggie veggie)
     {
-        if (!IsPlaying) return;
-        lives--;
-        hud.LoseLife(lives);
+        // In Recipe mode only a wrong slice costs a life
+        if (!IsPlaying || mode == GameMode.Recipe) return;
         ShakeCamera(0.25f);
-        if (lives <= 0)
-        {
-            EndGame(false);
-        }
+        LoseLife();
     }
 
-    // Playtest fix: a bomb used to end the game at once, now it costs one life
-    public void OnBombSliced()
+    private void CollectPowerUp(string message)
     {
-        if (!IsPlaying) return;
-        ShakeCamera(0.8f);
-        if (SoundManager.Instance != null) SoundManager.Instance.PlayBomb();
-        lives--;
-        hud.LoseLife(lives);
-        if (lives <= 0)
+        hud.ShowBanner(message);
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayPowerUp();
+    }
+
+    private void SliceForRecipe(Veggie veggie)
+    {
+        if (recipeOrder.IsComplete) return;
+        if (!recipeOrder.TrySlice(veggie))
         {
-            EndGame(false);
+            ShakeCamera(0.25f);
+            if (SoundManager.Instance != null) SoundManager.Instance.PlayWrong();
+            LoseLife();
+            return;
         }
+        AddScore(1);
+        if (!recipeOrder.IsComplete)
+        {
+            spawner.SetWanted(recipeOrder.NextVeggie);
+            return;
+        }
+
+        dishesServed++;
+        recipeOrder.ServeDish();
+        hud.ShowBanner(recipeOrder.DishName + "  +" + recipeBonusPoints);
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayOrderUp();
+        AddScore(recipeBonusPoints);
+        // Every dish gives a little less extra time than the one before
+        time += Mathf.Max(recipeBonusTime - (dishesServed - 1) * 0.5f, 2f);
+        DOVirtual.DelayedCall(1.2f, NextOrder).SetLink(gameObject);
+    }
+
+    // Orders start with 3 veggies and grow to 5
+    private void NextOrder()
+    {
+        recipeOrder.NewOrder(spawner.VeggiePrefabs, Mathf.Min(3 + dishesServed / 2, 5));
+        spawner.SetWanted(recipeOrder.NextVeggie);
     }
 
     private void AddScore(int amount)
     {
-        score += amount;
+        score += amount * powerUps.ScoreMultiplier;
         hud.SetScore(score);
     }
 
-    // timeUp = the player survived until the end, false = bomb or no lives left
+    private void LoseLife()
+    {
+        lives--;
+        hud.LoseLife(lives);
+        if (lives <= 0) EndGame(false);
+    }
+
+    // timeUp = the player survived until the end, false = no lives left
     private void EndGame(bool timeUp)
     {
         if (!IsPlaying) return;
         IsPlaying = false;
         spawner.StopSpawning();
+        powerUps.StopAll();
         blade.enabled = false;
 
-        int best = PlayerPrefs.GetInt(BestScoreKey, 0);
+        int best = GameSession.GetBest(mode);
         bool newBest = score > best;
         if (newBest)
         {
             best = score;
-            PlayerPrefs.SetInt(BestScoreKey, best);
+            GameSession.SetBest(mode, score);
         }
 
-        int finalScore = score;
-        int finalBest = best;
         DOVirtual.DelayedCall(0.8f, () =>
         {
-            gameOverPanel.Show(timeUp, newBest, finalScore, finalBest);
-            if (SoundManager.Instance != null)
-            {
-                if (timeUp || newBest) SoundManager.Instance.PlayWin();
-                else SoundManager.Instance.PlayLose();
-            }
+            gameOverPanel.Show(mode, timeUp, newBest, score, best);
+            if (SoundManager.Instance == null) return;
+            if (timeUp || newBest) SoundManager.Instance.PlayWin();
+            else SoundManager.Instance.PlayLose();
         }).SetLink(gameObject);
     }
 
-    public void ShakeCamera(float strength)
+    private void ShakeCamera(float strength)
     {
         cameraTransform.DOComplete();
         cameraTransform.DOShakePosition(0.35f, strength, 20, 90f).SetLink(cameraTransform.gameObject);
     }
 
-    // Wired to the Restart buttons in the Inspector
+    // Wired to the Restart button in the Inspector
     public void Restart()
     {
-        Time.timeScale = 1f;
-        DOTween.KillAll();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        LoadScene(SceneManager.GetActiveScene().name);
     }
 
     // Wired to the Main Menu buttons in the Inspector
     public void GoToMainMenu()
     {
+        LoadScene(mainMenuSceneName);
+    }
+
+    private static void LoadScene(string sceneName)
+    {
         Time.timeScale = 1f;
         DOTween.KillAll();
-        SceneManager.LoadScene(mainMenuSceneName);
+        SceneManager.LoadScene(sceneName);
     }
 }

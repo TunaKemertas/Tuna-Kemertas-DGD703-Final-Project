@@ -2,31 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Re-uses game objects (veggies, halves, juice, splats) instead of creating and destroying them,
+// Re-uses game objects (veggies, pieces, juice, splats) instead of creating and destroying them,
 // so slicing does not cause frame drops.
 public class EffectPool : MonoBehaviour
 {
-    private static EffectPool instance;
+    public static EffectPool Instance { get; private set; }
 
     private readonly Dictionary<GameObject, Stack<GameObject>> pools = new Dictionary<GameObject, Stack<GameObject>>();
     private readonly Dictionary<GameObject, GameObject> prefabOf = new Dictionary<GameObject, GameObject>();
+    // Counts how often an object was handed out, so an old delayed release cannot hide it after it was re-used
+    private readonly Dictionary<GameObject, int> useCount = new Dictionary<GameObject, int>();
     private readonly Vector3 hiddenPosition = new Vector3(0f, 0f, 25f);
 
-    public static EffectPool Instance
+    private void Awake()
     {
-        get
-        {
-            if (instance == null)
-            {
-                instance = new GameObject("EffectPool").AddComponent<EffectPool>();
-            }
-            return instance;
-        }
-    }
-
-    private void OnDestroy()
-    {
-        if (instance == this) instance = null;
+        Instance = this;
     }
 
     public GameObject Get(GameObject prefab, Vector3 position, Quaternion rotation)
@@ -44,10 +34,12 @@ public class EffectPool : MonoBehaviour
         }
         if (item == null)
         {
-            item = Instantiate(prefab, transform);
+            item = Instantiate(prefab, position, rotation, transform);
             prefabOf[item] = prefab;
         }
 
+        useCount.TryGetValue(item, out int uses);
+        useCount[item] = uses + 1;
         item.transform.SetPositionAndRotation(position, rotation);
         item.transform.localScale = prefab.transform.localScale;
         item.SetActive(true);
@@ -69,13 +61,18 @@ public class EffectPool : MonoBehaviour
 
     public void Release(GameObject item, float delay)
     {
-        StartCoroutine(ReleaseLater(item, delay));
+        StartCoroutine(ReleaseLater(item, delay, useCount[item]));
     }
 
-    private IEnumerator ReleaseLater(GameObject item, float delay)
+    private IEnumerator ReleaseLater(GameObject item, float delay, int use)
     {
         yield return new WaitForSeconds(delay);
-        Release(item);
+        if (useCount[item] == use) Release(item);
+    }
+
+    public GameObject PrefabOf(GameObject item)
+    {
+        return prefabOf[item];
     }
 
     // Creates a few copies up front and renders them once out of sight,

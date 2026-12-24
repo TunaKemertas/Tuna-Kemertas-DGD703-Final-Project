@@ -7,19 +7,25 @@ public class SoundManager : MonoBehaviour
 
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioSource sliceSource;
 
     [Header("Clips")]
     [SerializeField] private AudioClip music;
     [SerializeField] private AudioClip click;
     [SerializeField] private AudioClip slice;
     [SerializeField] private AudioClip splat;
+    [SerializeField] private AudioClip combo;
     [SerializeField] private AudioClip bomb;
+    [SerializeField] private AudioClip powerUp;
+    [SerializeField] private AudioClip orderUp;
+    [SerializeField] private AudioClip wrong;
     [SerializeField] private AudioClip win;
     [SerializeField] private AudioClip lose;
     [SerializeField] private AudioClip loadDone;
 
     public const string VolumeKey = "MasterVolume";
     public const string MusicKey = "MusicOn";
+    public const string SoundsKey = "SoundsOn";
 
     private void Awake()
     {
@@ -32,12 +38,10 @@ public class SoundManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
-        // Playtest fix: quieter mix (testers found the sounds too loud)
-        musicSource.volume = 0.3f;
-        sfxSource.volume = 0.7f;
+        SetMusicOn(PlayerPrefs.GetInt(MusicKey, 1) == 1);
+        SetSoundsOn(PlayerPrefs.GetInt(SoundsKey, 1) == 1);
         musicSource.clip = music;
         musicSource.loop = true;
-        musicSource.mute = PlayerPrefs.GetInt(MusicKey, 1) == 0;
         musicSource.Play();
     }
 
@@ -46,19 +50,27 @@ public class SoundManager : MonoBehaviour
         musicSource.mute = !on;
     }
 
-    public void PlayClick() { Play(click); }
-    public void PlaySlice() { Play(slice); }
-    public void PlaySplat() { Play(splat); }
-    public void PlayBomb() { Play(bomb); }
-    public void PlayWin() { Play(win); }
-    public void PlayLose() { Play(lose); }
-    public void PlayLoadDone() { Play(loadDone); }
-
-    private void Play(AudioClip clip)
+    public void SetSoundsOn(bool on)
     {
-        if (clip != null)
-        {
-            sfxSource.PlayOneShot(clip);
-        }
+        sfxSource.mute = !on;
+        sliceSource.mute = !on;
     }
+
+    // The pitch changes a little every time, so many slices in a row do not sound like a machine
+    public void PlaySlice(float volume)
+    {
+        sliceSource.pitch = Random.Range(0.9f, 1.12f);
+        sliceSource.PlayOneShot(slice, volume);
+    }
+
+    public void PlaySplat() { sfxSource.PlayOneShot(splat, 0.8f); }
+    public void PlayClick() { sfxSource.PlayOneShot(click); }
+    public void PlayCombo() { sfxSource.PlayOneShot(combo); }
+    public void PlayBomb() { sfxSource.PlayOneShot(bomb); }
+    public void PlayPowerUp() { sfxSource.PlayOneShot(powerUp); }
+    public void PlayOrderUp() { sfxSource.PlayOneShot(orderUp); }
+    public void PlayWrong() { sfxSource.PlayOneShot(wrong); }
+    public void PlayWin() { sfxSource.PlayOneShot(win); }
+    public void PlayLose() { sfxSource.PlayOneShot(lose); }
+    public void PlayLoadDone() { sfxSource.PlayOneShot(loadDone); }
 }

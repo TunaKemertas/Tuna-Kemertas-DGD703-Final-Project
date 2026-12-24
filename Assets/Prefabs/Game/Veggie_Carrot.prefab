@@ -73,13 +73,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f51b582d0af2d1043a232e12f923c6c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Veggie
-  isBomb: 0
-  radius: 0.55
-  halfLeftPrefab: {fileID: 6313202012687094536, guid: d2ae39e596c1bb04891f395d05cb5e8c, type: 3}
-  halfRightPrefab: {fileID: 3230642683298382682, guid: 7d5a6ada2b77815469f9fd64699fa80a, type: 3}
+  kind: 0
+  icon: {fileID: 21300000, guid: 93a8d3c8cdaf6fd42926cf832f298ffb, type: 3}
+  radius: 0.26
+  halfLength: 0.6
   juiceColor: {r: 0.96862745, g: 0.6313726, b: 0.22745098, a: 1}
+  fleshMaterial: {fileID: 2100000, guid: 61567e6793870134190ba140adee90a4, type: 2}
+  model: {fileID: 6543706413382387461}
+  piecePrefab: {fileID: 4576514261543917960, guid: d79334bdc0c34e54aabd4831fd78b3b8, type: 3}
   juicePrefab: {fileID: 1445226273773778242, guid: 88c534bca38ad7645bb72b1c88cd6786, type: 3}
   splatPrefab: {fileID: 562264033242275187, guid: 4d28394dc5bb0bf44a863edbe0de0550, type: 3}
+  slashPrefab: {fileID: 4669052755101151499, guid: 6144b8f2d8f83d24b9fa3d0537b1f4ea, type: 3}
   splatDepth: 4
 --- !u!1001 &9070892054477285628
 PrefabInstance:
@@ -150,6 +154,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 34eab2eef2eae14448757d9d5aa246bd, type: 3}
+--- !u!33 &6543706413382387461 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: -6400281290468069383, guid: 34eab2eef2eae14448757d9d5aa246bd, type: 3}
+  m_PrefabInstance: {fileID: 9070892054477285628}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8820565122850574103 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 34eab2eef2eae14448757d9d5aa246bd, type: 3}

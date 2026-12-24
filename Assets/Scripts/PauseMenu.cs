@@ -19,7 +19,7 @@ public class PauseMenu : MonoBehaviour
     // PauseMenu lives on a panel that starts hidden, so the ESC key is read by the PauseInput component on the HUD.
     public void TogglePause()
     {
-        if (settingsPanel.gameObject.activeSelf)
+        if (settingsPanel.IsOpen)
         {
             settingsPanel.Close();
             return;
@@ -55,7 +55,7 @@ public class PauseMenu : MonoBehaviour
         canvasGroup.DOFade(0f, 0.2f).SetUpdate(true).SetLink(gameObject).OnComplete(() =>
         {
             gameObject.SetActive(false);
-            Time.timeScale = 1f;
+            Time.timeScale = GameManager.Instance.GameSpeed;
         });
     }
 
