@@ -7,13 +7,18 @@
 **Figma board:** https://www.figma.com/design/2ck69OwXzsqrpvTCZxbVbn/Veggie-Slice---UI-Board (moodboard, style guide, wireframes, screen flow)  
 **Gameplay video:** [`Video/Tuna-Kemertas-Gameplay.mp4`](Video/Tuna-Kemertas-Gameplay.mp4)
 
+| | | |
+|---|---|---|
+| ![Main Menu](Screenshots/Screenshot_MainMenu.jpg) | ![Mode cards](Screenshots/Screenshot_ModeCards.jpg) | ![Game Play](Screenshots/Screenshot_GamePlay.jpg) |
+| ![Recipe mode](Screenshots/Screenshot_Recipe.jpg) | ![Pause](Screenshots/Screenshot_Pause.jpg) | ![Game Over / Win](Screenshots/Screenshot_GameOver.jpg) |
+
 ## 1. Concept
-Veggie Slice is a fast mobile arcade game in landscape mode. Nine kinds of 3D veggies are thrown up from the bottom of the screen and the player slices them by swiping. The veggies are really cut along the swipe, and the pieces can be sliced again while they are in the air. There are three modes: **60 Seconds** (highest score before the time runs out), **Endless** (no clock, only 3 lives) and **Recipe** (slice the veggies of an order from left to right to cook a dish).
+Veggie Slice is a fast mobile arcade game in landscape mode. Nine kinds of 3D veggies are thrown up from the bottom of the screen and the player slices them by swiping. The veggies are really cut along the swipe, and every veggie has its own sound: a carrot crunches, a tomato squishes. There are three modes: **60 Seconds** (highest score before the time runs out), **Endless** (no clock, only 3 lives, and the flying pieces can be sliced again) and **Recipe** (slice the veggies of an order from left to right to cook a dish).
 
 ## 2. Core Mechanic
 - **The player:** swipes (finger or mouse) across the screen; a fast swipe slices everything it passes through.
 - **Goal:** get the highest score. Every mode saves its own best score; beating it shows "New Best!".
-- **Points:** 1 for every veggie, 1 for slicing a flying piece again. Combos: 3 veggies = x2, 4 = x3, 5 or more = x4.
+- **Points:** 1 for every veggie. In Endless mode a flying piece can be sliced again (up to 3 times) for 1 more point each. Combos: 3 veggies = x2, 4 = x3, 5 or more = x4.
 - **Power-ups:** Ice (5 seconds of slow motion), Chili (8 seconds of double points), Heart (one life back).
 - **Recipe mode:** the card at the top shows the order. The next veggie is highlighted, a finished dish gives +5 points and extra time. No bombs here, but a wrong veggie costs a life.
 - **Difficulty:** the first seconds throw one veggie at a time; waves get bigger and faster over time, bombs appear after 8 seconds. Recipe orders grow from 3 to 5 veggies.
@@ -56,6 +61,7 @@ Assets/
   Prefabs/    UI (StyledButton, SettingsPanel) and Game (veggies, power-ups, pieces, effects)
   Audio/      music and sound effects
   Plugins/    DOTween (installed by the plugin)
+Screenshots/  pictures for this README
 Video/        Tuna-Kemertas-Gameplay.mp4
 ```
 - **Scenes in Build order:** 0 Splash · 1 MainMenu · 2 Game
@@ -85,7 +91,7 @@ At least 5 different effects across the project.
 | 5 | Splash and Main Menu | Fade to black before the next scene | Bar full / game starts | DOFade | Done |
 | 6 | Settings and mode windows | Pop and fade in, faster on close | Open / Back | DOScale, DOFade | Done |
 | 7 | Mode cards | Pop in one after the other | Play | DOScale | Done |
-| 8 | Menu eggplant | Really cut in two, juice, then grows back | Slice | DOScale | Done |
+| 8 | Main Menu veggies | Really cut in two, juice, then grow back; the pieces can be sliced again | Slice | DOScale | Done |
 | 9 | Score text | Pop | Score changes | DOPunchScale | Done |
 | 10 | Time text | Turns red and pulses | Last 10 seconds | DOPunchScale | Done |
 | 11 | Heart icon | Shake and punch; pops back with the Heart power-up | Life lost / won | DOShakeAnchorPos, DOPunchScale, DOScale | Done |
@@ -117,13 +123,13 @@ Playtested outside class (I was ill on 17 December, the teacher was informed). *
 
 | Feedback | Change |
 |---|---|
-| The sounds and the "8-bit" music are annoying | All sounds and the music were made again: softer music without square waves, quieter slices with a different pitch each time, and a separate Sounds toggle in Settings |
+| The sounds and the "8-bit" music are annoying | All sounds and the music were made again: softer music without square waves, a different slicing sound for each of the 9 veggies, and a separate Sounds toggle in Settings |
 | More modes, endless mode, recipe mode | Mode cards after Play: 60 Seconds, Endless, Recipe |
 | Power-ups | Ice, Chili and Heart |
 | More veggies | From 5 to 9: cucumber, corn, broccoli and beet are new |
 | The combo logic is strange | A combo now counts veggies sliced within a short time (not everything while the finger is down) and has a clear multiplier: x2, x3, x4 |
 | Cutting carrots feels wrong | Veggies are cut along the real swipe line, and long veggies are hit along their whole length |
-| Slice the pieces again | Pieces can be cut up to 3 times, each cut gives a point |
+| Slice the pieces again | Possible in Endless mode (up to 3 cuts, each one gives a point) and in the Main Menu |
 | Bombs are too strong | A bomb costs one life instead of ending the game |
 | Bombs are hard to see between the veggies | Pulsing red ring, and the lanes next to a bomb stay empty in its wave |
 | The halves cover the screen | Pieces are pushed apart and shrink away quickly |
